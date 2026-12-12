@@ -16,6 +16,9 @@ const option = (name, fallback) => {
 };
 const MAIN = option("--main", "http://localhost:8083/");
 const SHOTS = option("--shots", "");
+// --mirror: open the production URLs (*.pages.dev) but answer them from this checkout,
+// with each site's _headers applied, for machines that cannot reach Cloudflare.
+const MIRROR = args.includes("--mirror");
 const ROUTER_PORT = 9100;
 
 const failures = [];
@@ -28,14 +31,28 @@ const router = new MockRouter();
 await router.listen(ROUTER_PORT);
 const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
+if (MIRROR) {
+  const { mirrorHandler } = await import("./mirror.mjs");
+  await page.context().route(/^https:\/\/(jeonse-guard|lease-law-desk|registry-reader)\.pages\.dev\//, mirrorHandler);
+  // A public https page may not call a loopback router, so the router gets a public-looking name.
+  await page.context().route(/^https:\/\/router\.mock\.test\//, async (route) => {
+    const request = route.request();
+    if (request.method() === "OPTIONS") {
+      return route.fulfill({ status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET, POST, OPTIONS" } });
+    }
+    const response = await route.fetch({ url: request.url().replace("https://router.mock.test", `http://127.0.0.1:${ROUTER_PORT}`) });
+    return route.fulfill({ response, headers: { ...response.headers(), "access-control-allow-origin": "*" } });
+  });
+}
+const ROUTER_URL = MIRROR ? "https://router.mock.test" : `http://127.0.0.1:${ROUTER_PORT}`;
 const errors = [];
 page.on("pageerror", (error) => errors.push(String(error)));
 page.on("console", (message) => { if (message.type() === "error" && !/Failed to load resource/.test(message.text())) errors.push(message.text()); });
 const partnerRequests = [];
-page.on("response", (r) => { if (r.status() >= 400 && !r.url().includes(`:${ROUTER_PORT}/`)) errors.push(`${r.status()} ${r.url()}`); });
+page.on("response", (r) => { if (r.status() >= 400 && !r.url().includes(`:${ROUTER_PORT}/`) && !r.url().includes("router.mock.test")) errors.push(`${r.status()} ${r.url()}`); });
 page.on("request", (request) => {
   const url = request.url();
-  if (!url.startsWith(MAIN) && !url.includes(`:${ROUTER_PORT}`)) {
+  if (!url.startsWith(MAIN) && !url.includes(`:${ROUTER_PORT}`) && !url.includes("router.mock.test")) {
     partnerRequests.push({ url, auth: request.headers().authorization || "" });
   }
 });
@@ -59,7 +76,7 @@ try {
     set("#ns-router", router);
     set("#ns-model", "gpt-4.1-mini");
     document.querySelector("#ns-apply").click();
-  }, { router: `http://127.0.0.1:${ROUTER_PORT}/v1` });
+  }, { router: `${ROUTER_URL}/v1` });
   await page.waitForFunction(() => window.__nsweb?.engine?.byokKey === "sk-test-not-a-real-key", null, { timeout: 15000 });
   check(true, "settings accepted a key and router");
 

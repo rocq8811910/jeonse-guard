@@ -55,6 +55,7 @@ Open http://localhost:8083/.
 ```shell
 node --test "tests/unit/*.test.mjs"          # rules, parser, law search
 node tests/e2e/run.mjs                        # headless Chrome, scripted model, 3 origins
+node tests/e2e/run.mjs --mirror --main https://jeonse-guard.pages.dev/   # same check at the production URLs, files served from this checkout
 for s in jeonse_guard/jeonse_guard lease_law_desk/korean_lease_law registry_reader/registry_reader; do
   node tools/scripts/build_network.mjs sites/$s.hocon --manifest sites/${s%/*}/agent-manifest.json --check
 done
