@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registry Reader · 등기부 읽기 — understand a Korean property registry before you rent</title>
+  <meta name="description" content="Paste a Korean property registry (등기사항전부증명서) and see each 갑구 and 을구 entry explained for a tenant, in your browser. An open agentic website that other agents can call.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="30" height="30"><span><strong>Registry Reader</strong> <span lang="ko">등기부 읽기</span></span></a>
+    <nav aria-label="Sections"><a href="#reader-heading">Reader</a><a href="#glossary-heading">Glossary</a><a href="#assistant">Ask</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">등기사항전부증명서 · Property registry</p>
+      <h1>See what's registered against the home before you hand over a deposit.</h1>
+      <p class="lede">Download the registry from iros.go.kr (it costs a few hundred won), paste its text here, and every entry in 갑구 (ownership) and 을구 (other rights) is explained. The reading happens in your browser; names and addresses in the text are skipped.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="reader-heading">
+      <h2 id="reader-heading" style="margin-top:0">Read a registry</h2>
+      <label class="visually-hidden" for="registry-text">Registry text</label>
+      <textarea id="registry-text" spellcheck="false" placeholder="Paste the text from 【 갑 구 】 through 【 을 구 】 here…"></textarea>
+      <div class="actions">
+        <button type="button" id="read-registry">Read the registry</button>
+        <button type="button" id="load-sample" class="secondary">Try a fictional sample</button>
+      </div>
+      <p id="reader-status" class="status" role="status" aria-live="polite"></p>
+      <table id="entries">
+        <thead><tr><th>Section</th><th>Rank</th><th>Entry</th><th>Filed</th><th>Amount</th><th>What it means for you</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="summary" hidden>
+        <div class="summary">
+          <div><span>Mortgages ahead of you</span><strong id="sum-debt"></strong></div>
+          <div><span>Oldest active mortgage</span><strong id="sum-first"></strong></div>
+          <div><span>Last owner change</span><strong id="sum-transfer"></strong></div>
+        </div>
+        <h3>Warning signs</h3>
+        <ul id="sum-warnings"></ul>
+        <p><a id="to-checker" class="button" href="#">Check the deposit in Jeonse Guard →</a> <small>Sends only the mortgage total, its date and the warning signs, in the link.</small></p>
+      </div>
+    </section>
+
+    <h2 id="glossary-heading">Glossary of registry entries</h2>
+    <div id="glossary" class="grid"></div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Registry Reader</h2>
+      <p>Ask what an entry means, or ask it to read the text you pasted above. It reads only entry types, dates and amounts, never names.</p>
+      <p class="assistant-note">Your messages and the reading (not the pasted text) go to the AI provider you choose in the settings below.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the reader.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <h2>For other agents</h2>
+    <p>Call this network at <code id="network-url">./registry_reader</code>. Its bridge shares one public read with every site, <code>explain_registry_entries</code>, which takes entry types only. See <a href="agent-manifest.json">agent-manifest.json</a>. Works with <a data-fact-link="jeonse_guard" href="http://localhost:8083/">Jeonse Guard</a>.</p>
+  </main>
+  <footer><p>For education, not legal advice. The sample registry is fictional. Open source under Apache-2.0.</p></footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lease Law Desk · 임대차 법률 안내 — Korea's Housing Lease Protection Act in plain words</title>
+  <meta name="description" content="Plain-language guides to Korea's Housing Lease Protection Act (주택임대차보호법) for tenants, with links to the official text. An open agentic website that other agents can call.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="30" height="30"><span><strong>Lease Law Desk</strong> <span lang="ko">임대차 법률 안내</span></span></a>
+    <nav aria-label="Sections"><a href="#guides-heading">Guides</a><a href="#table-heading">Small-tenant table</a><a href="#procedures-heading">Procedures</a><a href="#assistant">Ask</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Housing Lease Protection Act · 주택임대차보호법</p>
+      <h1>Your rights as a tenant in Korea, in plain words.</h1>
+      <p class="lede">Each guide sums up one article of the Act, says what to do about it, and links to the official text on law.go.kr. Ask the assistant in any language, or let another site's agent ask: this desk is an open agentic website.</p>
+      <form id="search-form" class="search" role="search">
+        <label class="visually-hidden" for="search">Search the guides</label>
+        <input id="search" placeholder="e.g. 확정일자, deposit not returned, renewal right">
+        <button type="submit">Find guides</button>
+      </form>
+      <p id="search-status" class="status" role="status"></p>
+    </section>
+
+    <h2 id="guides-heading">Guides to the Act</h2>
+    <div id="guides" class="grid"></div>
+
+    <h2 id="table-heading">Small-tenant table <small lang="ko">소액임차인 최우선변제</small></h2>
+    <table id="tier-table"><thead></thead><tbody></tbody></table>
+    <p id="tier-note"><small></small></p>
+
+    <h2 id="procedures-heading">Procedures</h2>
+    <div id="procedures" class="grid"></div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Lease Law Desk</h2>
+      <p>Ask which article covers your situation and what to do next. The assistant answers only from the guides on this page, gives the article and the official link, and does not give legal advice.</p>
+      <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still read the guides.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <h2>For other agents</h2>
+    <p>Call this desk's network at <code id="network-url">./korean_lease_law</code>. Its bridge shares two public reads with every site: <code>find_lease_law</code> and <code>get_small_tenant_table</code>. See <a href="agent-manifest.json">agent-manifest.json</a>. Used by <a data-fact-link="jeonse_guard" href="http://localhost:8083/">Jeonse Guard</a>.</p>
+  </main>
+  <footer><p>Summaries for education, not the statute's wording and not legal advice. Free legal aid: 대한법률구조공단, 132. Open source under Apache-2.0.</p></footer>
+</body>
+</html>

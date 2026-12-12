@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "korean_lease_law",
+      "front_man": "lease_law_guide",
+      "aliases": [
+        "korean_lease_law",
+        "lease_law_guide"
+      ],
+      "url": "korean_lease_law"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

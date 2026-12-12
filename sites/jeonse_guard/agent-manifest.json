@@ -1,0 +1,89 @@
+{
+  "brand": "Jeonse Guard · 보증금 지킴이",
+  "networks": [
+    {
+      "name": "jeonse_guard",
+      "front_man": "jeonse_guard_assistant",
+      "hocon": "./jeonse_guard.network.json",
+      "description": "Check a Korean rental deposit for loss and fraud risk before you sign, in any language. Add your AI key below to chat; the checker above works without one.",
+      "tags": [
+        "agentified-website",
+        "housing",
+        "tenant-protection",
+        "korea",
+        "social-good"
+      ],
+      "sample_queries": [
+        "I'm about to sign a jeonse for a villa in Suwon: deposit 2억 4,500만, 공시가격 1억 8천, one 근저당 of 3,600만 from November 2022. Is it safe?",
+        "What if the landlord lowers the deposit to 1억 8천?",
+        "The registry shows 신탁 in 갑구 and the man signing is the owner's brother. What should I do?",
+        "Draft special terms for my contract in Korean and English.",
+        "What does 임차권등기 in 을구 mean, and why is it a warning sign?",
+        "Which article of the Housing Lease Protection Act says when my protection starts after 전입신고?",
+        "Can you get my deposit back from the landlord for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080",
+    "http://localhost:8082"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers (Lease Law Desk and Registry Reader), after the visitor agrees on a consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "jeonse_guard",
+    "front_man": "jeonse_guard_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "jeonse_guard",
+        "front_man": "jeonse_guard_assistant",
+        "aliases": [
+          "jeonse_guard",
+          "jeonse_guard_assistant"
+        ],
+        "url": "jeonse_guard"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_checker_state",
+      "fill_checker",
+      "assess_lease",
+      "get_rule_tables",
+      "get_special_terms"
+    ]
+  }
+}

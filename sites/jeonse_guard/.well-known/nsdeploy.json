@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "jeonse_guard",
+      "front_man": "jeonse_guard_assistant",
+      "aliases": [
+        "jeonse_guard",
+        "jeonse_guard_assistant"
+      ],
+      "url": "jeonse_guard"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

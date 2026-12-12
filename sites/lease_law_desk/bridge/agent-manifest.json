@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "korean_lease_law"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

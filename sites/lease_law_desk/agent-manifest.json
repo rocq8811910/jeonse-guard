@@ -1,0 +1,81 @@
+{
+  "brand": "Lease Law Desk · 임대차 법률 안내",
+  "networks": [
+    {
+      "name": "korean_lease_law",
+      "front_man": "lease_law_guide",
+      "hocon": "./korean_lease_law.network.json",
+      "description": "Ask about your rights under Korea's Housing Lease Protection Act, in any language. Add your AI key below to chat; the guides above need none.",
+      "tags": [
+        "agentified-website",
+        "legal-information",
+        "housing",
+        "korea",
+        "tenant-protection"
+      ],
+      "sample_queries": [
+        "When does my protection start after I register my address (전입신고)?",
+        "My landlord won't return my deposit and I have to move. What should I do first?",
+        "Can my landlord raise the deposit by 10% when I renew?",
+        "Show me the small-tenant table for a mortgage from 2022.",
+        "Can you write my lawsuit for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "korean_lease_law",
+    "front_man": "lease_law_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3b3f8f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "korean_lease_law",
+        "front_man": "lease_law_guide",
+        "aliases": [
+          "korean_lease_law",
+          "lease_law_guide"
+        ],
+        "url": "korean_lease_law"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_lease_law",
+      "get_small_tenant_table"
+    ]
+  }
+}

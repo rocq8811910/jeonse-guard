@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jeonse Guard · 보증금 지킴이 — check a Korean rental deposit before you sign</title>
+  <meta name="description" content="Check a Korean jeonse or monthly-rent deposit for fraud and loss risk before you sign: deposit-to-value ratio, auction estimate, small-tenant priority, HUG guarantee, registry warning signs and protective contract terms. An open agentic website.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="application/json" title="Agent manifest" href="agent-manifest.json">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <span><strong>Jeonse Guard</strong> <span lang="ko">보증금 지킴이</span></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#checker">Checker</a>
+      <a href="#assistant">Ask the assistant</a>
+      <a href="#network">Agent network</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">For tenants in Korea · in any language</p>
+        <h1>Check your deposit before you sign.</h1>
+        <p class="lede">In Korea a tenant can hand a landlord a deposit worth most of the home's value. When the home is worth less than what is owed on it, that deposit can be lost. Jeonse Guard checks a lease against the published rules, reads the registry warning signs with you, and tells you what to write into the contract.</p>
+        <ul class="hero-points">
+          <li>Works without an AI key: the checker runs in your browser.</li>
+          <li>The assistant explains it in your language and asks two partner sites for the law and the registry.</li>
+          <li>Other agentic websites, such as a listings site, can call it too.</li>
+        </ul>
+      </div>
+      <figure class="hero-card" aria-label="What the checker looks at">
+        <ol>
+          <li><span>1</span> Deposit vs. the home's value <small>전세가율</small></li>
+          <li><span>2</span> What an auction would leave you <small>경매 배당</small></li>
+          <li><span>3</span> Small-tenant priority <small>최우선변제</small></li>
+          <li><span>4</span> HUG deposit guarantee <small>전세보증보험</small></li>
+          <li><span>5</span> Registry warning signs <small>등기부 갑구·을구</small></li>
+          <li><span>6</span> Protective contract terms <small>특약</small></li>
+        </ol>
+      </figure>
+    </section>
+
+    <section id="checker" class="checker" aria-labelledby="checker-heading">
+      <div class="section-head">
+        <h2 id="checker-heading">Deposit checker</h2>
+        <div class="examples" role="group" aria-label="Try an example">
+          <span>Try an example:</span>
+          <button type="button" data-example="safe_apartment">Low-debt apartment</button>
+          <button type="button" data-example="empty_villa">깡통전세 villa</button>
+          <button type="button" data-example="trust_trap">Trust trap</button>
+        </div>
+      </div>
+
+      <div class="checker-grid">
+        <form id="checker-form" novalidate>
+          <fieldset>
+            <legend>The home</legend>
+            <label>Zone (for small-tenant rules)
+              <select name="zone" required>
+                <option value="">Choose…</option>
+                <option value="seoul">Seoul 서울</option>
+                <option value="overcrowded">Overcrowding-control zone 과밀억제권역, Sejong, Yongin, Hwaseong, Gimpo</option>
+                <option value="metro">Metropolitan city 광역시, Ansan, Gwangju (Gyeonggi), Paju, Icheon, Pyeongtaek</option>
+                <option value="other">Everywhere else 그 밖의 지역</option>
+              </select>
+            </label>
+            <label class="check"><input type="checkbox" name="inCapitalArea"> In the capital area 수도권 (Seoul, Incheon, Gyeonggi), for the HUG cap</label>
+            <label>Home type
+              <select name="homeType" required>
+                <option value="">Choose…</option>
+                <option value="apartment">Apartment 아파트</option>
+                <option value="villa">Villa / row house 빌라·연립·다세대</option>
+                <option value="officetel">Officetel 오피스텔</option>
+                <option value="multi_household">Multi-household house 다가구주택</option>
+                <option value="other">Other 단독·근린생활시설</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Money <small>in 만원 (₩10,000). 3억 = 30000</small></legend>
+            <div class="row">
+              <label>Your deposit 보증금
+                <input name="depositWon" inputmode="numeric" placeholder="e.g. 24500" autocomplete="off">
+                <span class="hint" id="depositWon-hint"></span>
+              </label>
+              <label>Monthly rent 월세 <small>(optional)</small>
+                <input name="monthlyRentWon" inputmode="numeric" placeholder="0" autocomplete="off">
+                <span class="hint" id="monthlyRentWon-hint"></span>
+              </label>
+            </div>
+            <div class="row">
+              <label>Market value 시세
+                <input name="marketValueWon" inputmode="numeric" placeholder="from 실거래가 or KB시세" autocomplete="off">
+                <span class="hint" id="marketValueWon-hint"></span>
+              </label>
+              <label>or published price 공시가격
+                <input name="officialPriceWon" inputmode="numeric" placeholder="if no market value" autocomplete="off">
+                <span class="hint" id="officialPriceWon-hint"></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>What ranks ahead of you</legend>
+            <div class="row">
+              <label>Mortgages 채권최고액 (을구, total)
+                <input name="seniorDebtWon" inputmode="numeric" placeholder="0" autocomplete="off">
+                <span class="hint" id="seniorDebtWon-hint"></span>
+              </label>
+              <label>Earlier tenants' deposits <small>(다가구)</small>
+                <input name="seniorDepositsWon" inputmode="numeric" placeholder="0" autocomplete="off">
+                <span class="hint" id="seniorDepositsWon-hint"></span>
+              </label>
+            </div>
+            <label>Date of the first mortgage still on the registry
+              <input type="date" name="firstMortgageDate">
+              <span class="hint">Decides which small-tenant rules apply.</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="flags">
+            <legend>Warning signs <small>from the registry, building ledger and landlord</small></legend>
+            <label class="check"><input type="checkbox" name="flags" value="trust"> Trust 신탁 in 갑구</label>
+            <label class="check"><input type="checkbox" name="flags" value="auction"> Auction 경매개시결정</label>
+            <label class="check"><input type="checkbox" name="flags" value="seizure"> Seizure 압류·가압류</label>
+            <label class="check"><input type="checkbox" name="flags" value="provisionalRegistration"> Provisional registration 가등기</label>
+            <label class="check"><input type="checkbox" name="flags" value="leaseRegistration"> Past tenant's 임차권등기</label>
+            <label class="check"><input type="checkbox" name="flags" value="ownerMismatch"> Signer is not the owner</label>
+            <label class="check"><input type="checkbox" name="flags" value="taxArrears"> Landlord has unpaid taxes</label>
+            <label class="check"><input type="checkbox" name="flags" value="refusesTaxCertificate"> Landlord won't show tax / 확정일자 records</label>
+            <label class="check"><input type="checkbox" name="flags" value="illegalBuilding"> 위반건축물 on the ledger</label>
+            <label class="check"><input type="checkbox" name="flags" value="nonResidential"> Registered as 근린생활시설</label>
+            <p class="hint">Not sure what the registry says? Paste it into the <a data-fact-link="registry_reader" href="http://localhost:8082/">Registry Reader</a>, which sends the numbers back here.</p>
+          </fieldset>
+          <p id="checker-status" class="status" role="status" aria-live="polite"></p>
+          <button type="submit" class="primary">Check this lease</button>
+        </form>
+
+        <article id="report" class="report" data-level="none" aria-labelledby="report-heading" aria-live="polite">
+          <h3 id="report-heading">Your report</h3>
+          <p id="report-level" class="level">Fill in the checker or try an example.</p>
+          <div class="metrics">
+            <div><span class="label">Deposit + debts / value</span><strong id="metric-ratio">–</strong><small id="metric-ratio-note"></small></div>
+            <div><span class="label">Could be lost at auction</span><strong id="metric-loss">–</strong><small id="metric-loss-note"></small></div>
+            <div><span class="label">Small-tenant priority</span><strong id="metric-small">–</strong><small id="metric-small-note"></small></div>
+            <div><span class="label">HUG guarantee</span><strong id="metric-hug">–</strong><small id="metric-hug-note"></small></div>
+          </div>
+          <h4>What we found</h4>
+          <ul id="report-findings" class="findings"></ul>
+          <details>
+            <summary>Steps that protect your deposit</summary>
+            <ol id="report-steps" class="steps"></ol>
+          </details>
+          <details>
+            <summary>Special terms to write into the contract <span lang="ko">특약</span></summary>
+            <ul id="report-terms" class="terms"></ul>
+          </details>
+          <div class="report-actions">
+            <button type="button" id="copy-report">Copy report</button>
+            <button type="button" id="print-report">Print</button>
+            <span id="copy-status" role="status"></span>
+          </div>
+          <p id="disclaimer" class="disclaimer">Jeonse Guard is an educational estimate, not legal advice. Rules: 주택임대차보호법 and its 시행령 (small-tenant tiers of 2018, 2021 and 2023), HUG's published guarantee limits. The auction rate is an assumption. Pull the registry again on the day you pay, and ask a licensed agent or lawyer before you sign.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Jeonse Guard</h2>
+      <p>Describe your lease in any language. The assistant fills in the checker, explains each risk, drafts special terms in Korean and English, and, with your OK on each call, asks the <a data-fact-link="lease_law_desk" href="http://127.0.0.1:8080/">Lease Law Desk</a> about the law and the <a data-fact-link="registry_reader_page" href="http://localhost:8082/">Registry Reader</a> about registry entries.</p>
+      <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. Partner sites get only the short request shown on each consent card, never your name or the chat.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the checker directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="network" class="network" aria-labelledby="network-heading">
+      <h2 id="network-heading">One question, three agentic websites</h2>
+      <p>Each site publishes its own agent network as a JSON file. All of them run in your browser, on the AI key you choose; no site pays for or sees your key.</p>
+      <div class="sites">
+        <article>
+          <h3>Jeonse Guard <small>this site</small></h3>
+          <p>Runs the risk rules, fills in the checker, drafts special terms. Two agents: the assistant and a contract-terms drafter.</p>
+          <p><a href="agent-manifest.json">agent-manifest.json</a> · <a href="jeonse_guard.network.json">jeonse_guard.network.json</a></p>
+        </article>
+        <article>
+          <h3>Lease Law Desk</h3>
+          <p>Plain-language guides to the Housing Lease Protection Act articles, with links to the official text, and the small-tenant table by date.</p>
+          <p><a data-fact-link="lease_law_desk_manifest" href="http://127.0.0.1:8080/agent-manifest.json">agent-manifest.json</a></p>
+        </article>
+        <article>
+          <h3>Registry Reader</h3>
+          <p>Reads a pasted registry (등기사항전부증명서) in your browser and explains each 갑구 and 을구 entry. Other sites send it entry types, never names.</p>
+          <p><a data-fact-link="registry_reader_manifest" href="http://localhost:8082/agent-manifest.json">agent-manifest.json</a></p>
+        </article>
+      </div>
+      <p class="callable">Building a listings or relocation site? Call this network at <code id="network-url">./jeonse_guard</code> and its shared <code>assess_lease</code> read will score a lease for your visitors.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Jeonse Guard is an entry to the Open Agentic Web Challenge. Fictional examples; no data leaves your browser except to the AI provider you pick. Open source under Apache-2.0.</p>
+  </footer>
+</body>
+</html>

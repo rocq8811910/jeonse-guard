@@ -1,0 +1,81 @@
+{
+  "brand": "Registry Reader · 등기부 읽기",
+  "networks": [
+    {
+      "name": "registry_reader",
+      "front_man": "registry_explainer",
+      "hocon": "./registry_reader.network.json",
+      "description": "Ask what a Korean property registry entry means, or have the assistant read the registry you pasted. Add your AI key below to chat; the reader above needs none.",
+      "tags": [
+        "agentified-website",
+        "housing",
+        "korea",
+        "property-registry",
+        "tenant-protection"
+      ],
+      "sample_queries": [
+        "Read the registry I pasted. Is anything dangerous?",
+        "What do 신탁 and 가등기 mean, and why do they matter to a tenant?",
+        "How much in mortgages ranks ahead of me?",
+        "Who is the owner of this home?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "registry_reader",
+    "front_man": "registry_explainer",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7a3e12"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "registry_reader",
+        "front_man": "registry_explainer",
+        "aliases": [
+          "registry_reader",
+          "registry_explainer"
+        ],
+        "url": "registry_reader"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_pasted_registry",
+      "get_reader_state",
+      "explain_registry_entries"
+    ]
+  }
+}

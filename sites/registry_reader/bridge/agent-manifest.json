@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "registry_reader"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

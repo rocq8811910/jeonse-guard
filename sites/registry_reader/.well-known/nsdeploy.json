@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "registry_reader",
+      "front_man": "registry_explainer",
+      "aliases": [
+        "registry_reader",
+        "registry_explainer"
+      ],
+      "url": "registry_reader"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
