@@ -1,0 +1,14 @@
+{
+  "targets": {
+    "local": {
+      "jeonse_guard": "http://localhost:8083",
+      "lease_law_desk": "http://127.0.0.1:8080",
+      "registry_reader": "http://localhost:8082"
+    },
+    "production": {
+      "jeonse_guard": "https://jeonse-guard.pages.dev",
+      "lease_law_desk": "https://lease-law-desk.pages.dev",
+      "registry_reader": "https://registry-reader.pages.dev"
+    }
+  }
+}

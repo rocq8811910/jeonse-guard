@@ -199,6 +199,12 @@ export class LawDesk {
       if (entry.article && text.includes(entry.article)) {
         points += 5;
       }
+      // A topic named in the guide's own title outranks a passing mention.
+      for (const word of text.split(/[\s,?.!]+/)) {
+        if ((word.length > 3 || (/[가-힣]/.test(word) && word.length > 1)) && entry.title.toLowerCase().includes(word)) {
+          points += 3;
+        }
+      }
       return points;
     };
     const rank = (list) => list
