@@ -30,8 +30,8 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://127.0.0.1:8080",
-    "http://localhost:8082"
+    "https://lease-law-desk.pages.dev",
+    "https://registry-reader.pages.dev"
   ],
   "peer_policy": {
     "mode": "closed",

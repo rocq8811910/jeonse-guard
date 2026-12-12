@@ -19,8 +19,8 @@
     "version": 1
   },
   "link_labels": {
-    "http://127.0.0.1:8080/korean_lease_law": "Lease Law Desk",
-    "http://localhost:8082/registry_reader": "Registry Reader"
+    "https://lease-law-desk.pages.dev/korean_lease_law": "Lease Law Desk",
+    "https://registry-reader.pages.dev/registry_reader": "Registry Reader"
   },
   "commondefs": {
     "replacement_strings": {
@@ -56,8 +56,8 @@
         "website_assess_lease",
         "website_get_rule_tables",
         "special_terms_drafter",
-        "http://127.0.0.1:8080/korean_lease_law",
-        "http://localhost:8082/registry_reader"
+        "https://lease-law-desk.pages.dev/korean_lease_law",
+        "https://registry-reader.pages.dev/registry_reader"
       ]
     },
     {

@@ -139,7 +139,7 @@
             <label class="check"><input type="checkbox" name="flags" value="refusesTaxCertificate"> Landlord won't show tax / 확정일자 records</label>
             <label class="check"><input type="checkbox" name="flags" value="illegalBuilding"> 위반건축물 on the ledger</label>
             <label class="check"><input type="checkbox" name="flags" value="nonResidential"> Registered as 근린생활시설</label>
-            <p class="hint">Not sure what the registry says? Paste it into the <a data-fact-link="registry_reader" href="http://localhost:8082/">Registry Reader</a>, which sends the numbers back here.</p>
+            <p class="hint">Not sure what the registry says? Paste it into the <a data-fact-link="registry_reader" href="https://registry-reader.pages.dev/">Registry Reader</a>, which sends the numbers back here.</p>
           </fieldset>
           <p id="checker-status" class="status" role="status" aria-live="polite"></p>
           <button type="submit" class="primary">Check this lease</button>
@@ -176,7 +176,7 @@
 
     <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
       <h2 id="assistant-heading">Ask Jeonse Guard</h2>
-      <p>Describe your lease in any language. The assistant fills in the checker, explains each risk, drafts special terms in Korean and English, and, with your OK on each call, asks the <a data-fact-link="lease_law_desk" href="http://127.0.0.1:8080/">Lease Law Desk</a> about the law and the <a data-fact-link="registry_reader_page" href="http://localhost:8082/">Registry Reader</a> about registry entries.</p>
+      <p>Describe your lease in any language. The assistant fills in the checker, explains each risk, drafts special terms in Korean and English, and, with your OK on each call, asks the <a data-fact-link="lease_law_desk" href="https://lease-law-desk.pages.dev/">Lease Law Desk</a> about the law and the <a data-fact-link="registry_reader_page" href="https://registry-reader.pages.dev/">Registry Reader</a> about registry entries.</p>
       <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. Partner sites get only the short request shown on each consent card, never your name or the chat.</p>
       <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the checker directly.</p>
       <div id="agent-app">
@@ -201,12 +201,12 @@
         <article>
           <h3>Lease Law Desk</h3>
           <p>Plain-language guides to the Housing Lease Protection Act articles, with links to the official text, and the small-tenant table by date.</p>
-          <p><a data-fact-link="lease_law_desk_manifest" href="http://127.0.0.1:8080/agent-manifest.json">agent-manifest.json</a></p>
+          <p><a data-fact-link="lease_law_desk_manifest" href="https://lease-law-desk.pages.dev/agent-manifest.json">agent-manifest.json</a></p>
         </article>
         <article>
           <h3>Registry Reader</h3>
           <p>Reads a pasted registry (등기사항전부증명서) in your browser and explains each 갑구 and 을구 entry. Other sites send it entry types, never names.</p>
-          <p><a data-fact-link="registry_reader_manifest" href="http://localhost:8082/agent-manifest.json">agent-manifest.json</a></p>
+          <p><a data-fact-link="registry_reader_manifest" href="https://registry-reader.pages.dev/agent-manifest.json">agent-manifest.json</a></p>
         </article>
       </div>
       <p class="callable">Building a listings or relocation site? Call this network at <code id="network-url">./jeonse_guard</code> and its shared <code>assess_lease</code> read will score a lease for your visitors.</p>
