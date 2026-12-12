@@ -2,6 +2,8 @@
 // assessment. The page's own form, the example buttons and the assistant's actions all
 // call its methods, so they follow one set of rules (js/lease-rules.js).
 import { LeaseRules } from "./lease-rules.js";
+import { I18n } from "./i18n.js";
+import { ReportKo } from "./report-ko.js";
 
 /**
  * Example leases for the "Try an example" buttons. Fictional, for showing the checker.
@@ -170,7 +172,7 @@ export class CheckerPage {
    */
   render() {
     CheckerView.writeForm(this.doc, this.facts);
-    CheckerView.writeReport(this.doc, this.result);
+    CheckerView.writeReport(this.doc, this.result, this.facts);
   }
 }
 
@@ -257,25 +259,28 @@ export class CheckerView {
    * :param doc: The document.
    * :param a: The assessment, or null.
    */
-  static writeReport(doc, a) {
+  static writeReport(doc, assessment, facts) {
     const panel = doc.querySelector("#report");
     if (!panel) {
       return;
     }
-    if (!a) {
+    if (!assessment) {
       panel.dataset.level = "none";
       return;
     }
+    // The Korean view rewrites the words from the same numbers.
+    const a = I18n.lang === "ko" && facts ? ReportKo.localize(facts, assessment) : assessment;
+    const t = (key, values) => I18n.t(key, values);
     panel.dataset.level = a.level;
     CheckerView.text(doc, "#report-level", a.levelText);
     CheckerView.text(doc, "#metric-ratio", `${a.burdenRatioPercent}%`);
-    CheckerView.text(doc, "#metric-ratio-note", `of ${a.value.text.split(" (")[0]}`);
-    CheckerView.text(doc, "#metric-loss", a.auctionEstimate.shortfallWon ? a.auctionEstimate.shortfallText.split(" (")[0] : "None");
-    CheckerView.text(doc, "#metric-loss-note", `at a ${a.auctionEstimate.ratePercent}% auction price`);
-    CheckerView.text(doc, "#metric-small", a.smallTenant.eligible ? a.smallTenant.protectedText.split(" (")[0] : "No");
-    CheckerView.text(doc, "#metric-small-note", a.smallTenant.eligible ? "protected first" : `ceiling ${a.smallTenant.ceilingText ? a.smallTenant.ceilingText.split(" (")[0] : "older rules"}`);
-    CheckerView.text(doc, "#metric-hug", a.hug.likely ? "Likely" : "Unlikely");
-    CheckerView.text(doc, "#metric-hug-note", `max deposit ${a.hug.maxDepositText.split(" (")[0]}`);
+    CheckerView.text(doc, "#metric-ratio-note", t("of_value", { v: a.value.text.split(" (")[0] }));
+    CheckerView.text(doc, "#metric-loss", a.auctionEstimate.shortfallWon ? a.auctionEstimate.shortfallText.split(" (")[0] : t("none"));
+    CheckerView.text(doc, "#metric-loss-note", t("at_auction", { p: a.auctionEstimate.ratePercent }));
+    CheckerView.text(doc, "#metric-small", a.smallTenant.eligible ? a.smallTenant.protectedText.split(" (")[0] : t("no"));
+    CheckerView.text(doc, "#metric-small-note", a.smallTenant.eligible ? t("protected_first") : a.smallTenant.ceilingText ? t("ceiling", { v: a.smallTenant.ceilingText.split(" (")[0] }) : t("older_rules"));
+    CheckerView.text(doc, "#metric-hug", a.hug.likely ? t("likely") : t("unlikely"));
+    CheckerView.text(doc, "#metric-hug-note", t("max_deposit", { v: a.hug.maxDepositText.split(" (")[0] }));
 
     const findings = doc.querySelector("#report-findings");
     findings.replaceChildren();
@@ -344,7 +349,13 @@ export class CheckerView {
   static showRefusal(doc, outcome) {
     const status = doc.querySelector("#checker-status");
     if (status) {
-      status.textContent = outcome.reason;
+      let reason = outcome.reason;
+      if (I18n.lang === "ko") {
+        const amount = ["depositWon", "monthlyRentWon", "marketValueWon", "officialPriceWon", "seniorDebtWon", "seniorDepositsWon"].includes(outcome.field) && / must be /.test(reason);
+        reason = I18n.t(amount ? "refusal_amount" : `refusal_${outcome.field}`);
+        if (reason.startsWith("refusal_")) reason = outcome.reason;
+      }
+      status.textContent = reason;
     }
   }
 
@@ -407,6 +418,11 @@ export class App {
   static start(doc) {
     const page = new CheckerPage(doc);
     App.page = page;
+    I18n.listeners.push(() => {
+      page.render();
+      App.showMoneyLine(doc);
+    });
+    I18n.start(doc);
     const form = doc.querySelector("#checker-form");
     if (!form) {
       return page;
@@ -449,9 +465,9 @@ export class App {
       const status = doc.querySelector("#copy-status");
       try {
         await navigator.clipboard.writeText(text);
-        status.textContent = text ? "Report copied." : "Fill in the checker first.";
+        status.textContent = text ? I18n.t("copied") : I18n.t("fill_first");
       } catch {
-        status.textContent = "Copy failed; select the report and copy it.";
+        status.textContent = I18n.t("copy_failed");
       }
     });
     doc.querySelector("#print-report")?.addEventListener("click", () => window.print());
@@ -467,6 +483,24 @@ export class App {
     return page;
   }
 }
+
+/**
+ * Write the hero's worked example: what the 깡통전세 example could lose, from the rules.
+ *
+ * :param doc: The document.
+ */
+App.showMoneyLine = (doc) => {
+  const line = doc.querySelector("#hero-money-line");
+  const result = LeaseRules.assess(EXAMPLES.empty_villa.facts);
+  if (!line || !result.ok) {
+    return;
+  }
+  const deposit = LeaseRules.won(result.facts.depositWon).split(" (")[0];
+  const loss = result.assessment.auctionEstimate.shortfallText.split(" (")[0];
+  line.textContent = I18n.lang === "ko"
+    ? `예: 깡통전세 빌라, 보증금 ${deposit} → 경매 시 약 ${loss} 손실 가능`
+    : `Example: a 깡통전세 villa with a ${deposit} deposit could lose about ${loss} at auction.`;
+};
 
 if (typeof document !== "undefined" && document.querySelector) {
   App.start(document);

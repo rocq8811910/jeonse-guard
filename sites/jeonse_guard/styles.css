@@ -121,7 +121,7 @@ footer { border-top: 1px solid var(--line); padding: 20px; text-align: center; c
 }
 @media (max-width: 560px) {
   #checker-form .row, .flags { grid-template-columns: 1fr; }
-  .topbar nav { display: none; }
+  .topbar nav a { display: none; }
 }
 @media print {
   .topbar, .hero, #checker-form, .assistant, .network, footer, .examples, .report-actions { display: none; }
@@ -231,3 +231,10 @@ body > dialog button { margin-right: 8px; }
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }
 }
+.hero-card li b { font-weight: inherit; }
+.hero-money { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.2); display: grid; gap: 4px; }
+.hero-money span { color: #b9d6dc; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+.hero-money strong { color: #ffd28a; font-size: 1.05rem; line-height: 1.4; }
+.lang-toggle { border: 1px solid var(--line); background: var(--card); color: var(--teal); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: .9rem; cursor: pointer; }
+.lang-toggle:hover, .lang-toggle:focus-visible { border-color: var(--teal); }
+html[lang="ko"] body { word-break: keep-all; }
