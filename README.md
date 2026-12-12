@@ -4,8 +4,9 @@
 
 In Korea a tenant often hands the landlord a deposit (jeonse, 전세) worth most of the
 home's value. When the home is worth less than what is owed on it, the deposit can be
-lost; deposit fraud (전세사기) has hit tens of thousands of tenants, many of them young
-people and foreigners who cannot read a registry or the law.
+lost. Since 2023 more than 40,000 tenants have been officially recognised as deposit-fraud
+(전세사기) victims ([Ministry of Land figures, Aug 2026](https://www.newsis.com/view/NISX20260806_0003739102)),
+many of them young people and foreigners who cannot read a registry or the law.
 
 Jeonse Guard is built to the [Open Agentic Web MVP spec](https://github.com/cognizant-ai-labs/agentic-web)
 as three independent sites on three origins. Each publishes its own agent network as JSON,
