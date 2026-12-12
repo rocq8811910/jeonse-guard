@@ -133,6 +133,11 @@ footer { border-top: 1px solid var(--line); padding: 20px; text-align: center; c
 
 /* ---- Assistant (from the agentify-website skill's templates/assistant.css) ---- */
 .assistant { margin-top: 48px; }
+.demo-links { margin: 12px 0; }
+.demo-links a { display: inline-block; padding: 10px 16px; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 600; text-decoration: none; }
+.demo-links a:hover, .demo-links a:focus-visible { background: var(--teal-2); }
+.demo-links a[data-demo-exit] { background: transparent; color: var(--teal); border: 1px solid var(--teal); }
+.demo-links a[hidden] { display: none; }
 
 /* The runtime reads these variables for its chat, settings and agent panels.
    The chat background below also uses --ns-bg. White text sits on --ns-primary (the

@@ -34,20 +34,32 @@ export class AssistantMount {
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
+      // ?demo answers the model's part with a script in this page (js/demo.js).
+      const { ScriptedDemo } = await import("./js/demo.js");
+      const demo = ScriptedDemo.active();
+      if (demo) ScriptedDemo.install();
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
+        ...(demo ? ScriptedDemo.bootOptions() : {}),
       });
       AssistantMount.engine = booted.engine;
+      // The demo's pretend model is a mock: say so in the chat's model badge.
+      if (demo) booted.engine.mockLLM = true;
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
-      const needsKey = AssistantMount.needsKey(booted.engine);
-      status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
-      if (!needsKey) {
+      const needsKey = !demo && AssistantMount.needsKey(booted.engine);
+      status.textContent = demo
+        ? "Scripted demo: no AI model is called. The words are pre-written; the checker, consent cards and partner sites are real."
+        : needsKey
+          ? "Assistant needs your AI provider key. Add it in AI model settings below, or watch the scripted demo."
+          : "Assistant connected to this page.";
+      AssistantMount.showDemoLinks(demo);
+      if (demo) {
+        AssistantMount.startDemo(ScriptedDemo.MESSAGE);
+      } else if (!needsKey) {
         AssistantMount.greet();
       }
       AssistantMount.showNetworkUrl(siteBase);
@@ -57,6 +69,33 @@ export class AssistantMount {
       status.textContent = "The assistant could not load. You can still use the page directly.";
       console.error("Assistant startup failed", error);
       return null;
+    }
+  }
+
+  /**
+   * Show the link that opens the scripted demo, or, in the demo, the link that leaves it.
+   *
+   * :param demo: True in demo mode.
+   */
+  static showDemoLinks(demo) {
+    for (const link of document.querySelectorAll("[data-demo-link]")) link.hidden = demo;
+    for (const link of document.querySelectorAll("[data-demo-exit]")) link.hidden = !demo;
+  }
+
+  /**
+   * Put the demo's message in the chat box, ready for the visitor to send.
+   *
+   * :param message: The demo message.
+   */
+  static startDemo(message) {
+    const first = document.querySelector("#ns-msgs .ns-msg.bot");
+    if (first) {
+      first.textContent = "Scripted demo. Press Send to ask about the lease below, then allow each partner site on its card. No AI model is called and no key is used.";
+    }
+    const input = document.querySelector("#ns-input");
+    if (input) {
+      input.value = message;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
     }
   }
 
